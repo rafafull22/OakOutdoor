@@ -1,0 +1,309 @@
+/* CSS Reset e Box Sizing */
+* {
+    box-sizing: border-box;
+}
+
+/* Estilos gerais para o corpo da página */
+body {
+    font-family: 'Lato', sans-serif; /* Fonte principal para o corpo do texto */
+    margin: 0;
+    background-color: #fff5f5; /* Um branco com leve tom rosado */
+    color: #333;
+}
+
+/* Estilização do conteúdo principal */
+main {
+    padding: 20px 30px; /* Adiciona espaçamento interno */
+    max-width: 900px; /* Limita a largura do conteúdo para melhor legibilidade */
+    margin: 20px auto; /* Centraliza o conteúdo na página */
+    animation: fadeInUp 0.8s ease-in-out; /* Adiciona a animação de entrada */
+}
+
+
+/* Estilização do Cabeçalho */
+header {
+    background-color: #900C3F; /* Tom de vinho / magenta escuro */
+    color: white;
+    padding: 15px 30px;
+    display: flex; /* Usa Flexbox para alinhar os itens */
+    justify-content: space-between; /* Coloca o título na esquerda e a navegação na direita */
+    align-items: center; /* Centraliza os itens verticalmente */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Adiciona uma sombra sutil */
+    position: relative; /* Necessário para o posicionamento do menu mobile */
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Espaço entre o logo e o título */
+}
+
+.logo {
+    height: 45px; /* Ajuste a altura do seu logo conforme necessário */
+    width: auto; /* Mantém a proporção da imagem */
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8em;
+}
+
+/* Define a fonte para todos os títulos */
+h1, h2, h3, h4 {
+    font-family: 'Montserrat', sans-serif;
+    color: #5c0827;
+}
+
+h3 {
+    text-align: center;
+    font-size: 1.6em;
+}
+
+/* Estilização do Menu de Navegação */
+nav ul {
+    list-style: none; /* Remove os marcadores (bolinhas) da lista */
+    margin: 0;
+    padding: 0;
+    display: flex; /* Alinha os itens da lista em uma linha */
+    gap: 20px; /* Adiciona um espaço entre os itens do menu */
+}
+
+nav a {
+    color: white; /* Cor do texto dos links */
+    text-decoration: none; /* Remove o sublinhado dos links */
+    font-weight: bold;
+    font-size: 1em;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease; /* Efeito suave na transição de cor */
+}
+
+/* Esconde o checkbox e prepara o ícone do menu hambúrguer */
+#menu-toggle {
+    display: none;
+}
+
+.hamburger-menu {
+    display: none; /* Escondido em telas grandes */
+    font-size: 1.8em;
+    color: white;
+    cursor: pointer;
+}
+
+
+/* Efeito ao passar o mouse sobre o link */
+nav a:hover {
+    background-color: #C70039; /* Um vermelho mais vivo para o hover */
+}
+
+/* Estilização da Galeria de Vídeos */
+.video-gallery {
+    margin-top: 50px;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.video-card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    overflow: hidden; /* Garante que a imagem não ultrapasse as bordas arredondadas */
+    text-decoration: none;
+    color: #333;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-card:hover {
+    transform: translateY(-5px); /* Efeito de levantar o card */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.thumbnail-container {
+    position: relative;
+}
+
+.thumbnail-container img {
+    width: 100%;
+    display: block; /* Remove espaço extra abaixo da imagem */
+}
+
+.play-icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(144, 12, 63, 0.6); /* Cor do header com transparência */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3em;
+    opacity: 0; /* Começa invisível */
+    transition: opacity 0.3s ease;
+}
+
+.video-card:hover .play-icon {
+    opacity: 1; /* Aparece no hover */
+}
+
+.video-card h4 {
+    margin: 0;
+    padding: 15px;
+    font-size: 1.1em;
+}
+
+/* Estilização do Rodapé */
+footer {
+    background-color: #380417; /* Tom de vinho bem escuro, combinando com o header */
+    color: #f0e6e6;
+    text-align: center;
+    padding: 30px;
+}
+
+.social-icons {
+    margin-bottom: 15px;
+}
+
+.social-icons a {
+    color: #f0e6e6;
+    font-size: 1.8em; /* Tamanho dos ícones */
+    margin: 0 15px; /* Espaçamento entre os ícones */
+    transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: #C70039; /* Mesma cor do hover do menu para consistência */
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9em;
+}
+
+/* --- Animações --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Estilos do Formulário de Contato --- */
+.contact-form {
+    margin-top: 40px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #5c0827;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: 'Lato', sans-serif;
+    font-size: 1em;
+}
+
+.btn-submit {
+    display: inline-block;
+    background-color: #900C3F; /* Cor principal do header */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-submit:hover {
+    background-color: #C70039; /* Cor de hover do menu */
+}
+
+/* --- Estilos da Página de Vídeos --- */
+.text-center-container {
+    text-align: center;
+}
+
+.btn-youtube {
+    display: inline-block;
+    background-color: #FF0000; /* Cor vermelha do YouTube */
+    color: white;
+    padding: 15px 30px;
+    margin-top: 20px;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.2em;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.btn-youtube:hover {
+    background-color: #cc0000; /* Vermelho mais escuro no hover */
+}
+
+/* --- Media Query para Telas Pequenas (Responsivo) --- */
+@media (max-width: 768px) {
+    /* Ajusta o cabeçalho */
+    header {
+        padding: 15px 20px;
+    }
+
+    .logo {
+        height: 40px;
+    }
+
+    header h1 {
+        font-size: 1.5em;
+    }
+
+    /* Mostra o ícone do menu hambúrguer */
+    .hamburger-menu {
+        display: block;
+    }
+
+    /* Estiliza o menu de navegação para mobile */
+    nav {
+        position: absolute;
+        top: 100%; /* Posiciona abaixo do header */
+        left: 0;
+        width: 100%;
+        background-color: #380417; /* Mesma cor do rodapé */
+        max-height: 0; /* Começa fechado */
+        overflow: hidden;
+        transition: max-height 0.4s ease-in-out;
+    }
+
+    nav ul {
+        flex-direction: column; /* Empilha os links verticalmente */
+        gap: 0;
+    }
+
+    /* Mostra o menu quando o checkbox está marcado */
+    #menu-toggle:checked ~ nav {
+        max-height: 300px; /* Altura suficiente para mostrar todos os links */
+    }
+}
